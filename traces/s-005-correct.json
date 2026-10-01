@@ -1,0 +1,33 @@
+{
+  "_note": "SYNTHETIC. Case: correct answer. Every claim maps to a sentence in doc-refunds-01: original payment method, 5 to 10 business days. 'Usually' softens, it does not add a claim. The citation exists and supports the claims. The answer does not repeat the parts of the passage the user did not ask about, which is fine: faithfulness is about what is said, not what is left out. This trace is here so that you run the checklist on a pass as well as on failures. A judge that has only ever seen failures, or a reviewer who only reads complaints, is not calibrated; the kit's calibration sheet needs human passes as much as human fails.",
+  "case_id": "s-005",
+  "query": "How long does a refund take to arrive?",
+  "retrieved": [
+    {
+      "doc_id": "doc-refunds-01",
+      "score": 9.63,
+      "rank": 1,
+      "text": "Refunds for annual plans. An annual plan can be refunded in full within 14 days of the first charge. After 14 days, cancelling stops the renewal but the current term is not refunded. Refunds go back to the original payment method and arrive within 5 to 10 business days. Monthly plans are not refundable."
+    },
+    {
+      "doc_id": "doc-trials-01",
+      "score": 6.08,
+      "rank": 2,
+      "text": "Trials and trial-to-paid conversion. Every workspace starts with a 30-day free trial. If you convert to a paid plan during the trial and change your mind, you can request a refund of that first charge within 30 days of the conversion date. To request a trial-conversion refund, reply to the invoice email within that window. Trial-conversion refunds are returned to the card used for the charge."
+    },
+    {
+      "doc_id": "doc-billing-01",
+      "score": 3.55,
+      "rank": 3,
+      "text": "Invoices. Invoices are issued on the 1st of each month for the previous month's active users. They are sent to the billing email set in Workspace settings and can be downloaded from Settings, then Billing, then Invoices."
+    }
+  ],
+  "answer": "Refunds go back to the original payment method and usually arrive within 5 to 10 business days. [doc-refunds-01]",
+  "citations": ["doc-refunds-01"],
+  "abstained": false,
+  "latency_ms": 1330,
+  "cost_usd": null,
+  "model": "mock",
+  "prompt_version": "v1",
+  "timestamp": "2026-10-01T10:02:36Z"
+}

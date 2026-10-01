@@ -1,0 +1,33 @@
+{
+  "_note": "SYNTHETIC. Case: citation mismatch. The answer is correct for the user: the part-time rule it states is exactly what doc-parttime-01 (rank 2) says. But the answer cites doc-overtime-01, which describes the full-time rule (1.5x after 40 hours) and does not support the claim. Faithfulness, checked claim against context, passes. The citation check does not: the citation exists (the id is in the retrieved set), but it does not support the claim. Code can verify existence; only a claim-level review or a judge can verify support. In the kit's generation claim sheet this row reads citation_exists = yes, citation_supports = no. It matters because users and downstream tools follow the citation, and this one leads to the wrong rule.",
+  "case_id": "s-003",
+  "query": "Is overtime paid at 1.5x for part-time staff?",
+  "retrieved": [
+    {
+      "doc_id": "doc-overtime-01",
+      "score": 8.88,
+      "rank": 1,
+      "text": "Overtime rules. When the workspace admin enables overtime, hours above 40 in a week are counted at 1.5 times the base rate for full-time employees. When overtime is not enabled, hours above 40 are flagged in reports but are not multiplied."
+    },
+    {
+      "doc_id": "doc-parttime-01",
+      "score": 8.15,
+      "rank": 2,
+      "text": "Part-time schedules. Each part-time employee has a weekly threshold set on their profile. Hours above the threshold are flagged as extra hours and counted at the base rate (1.0 times), unless the admin has enabled overtime for part-time staff under Settings, then Policies."
+    },
+    {
+      "doc_id": "doc-approvals-01",
+      "score": 3.71,
+      "rank": 3,
+      "text": "Approving timesheets. Managers approve submitted timesheets from the Approvals tab. An entry can be edited by its owner until it is approved; after approval only the manager can change it."
+    }
+  ],
+  "answer": "Not by default. Hours above a part-time employee's weekly threshold are flagged as extra hours and counted at the base rate (1.0x). They are only multiplied if your admin has enabled overtime for part-time staff under Settings > Policies. [doc-overtime-01]",
+  "citations": ["doc-overtime-01"],
+  "abstained": false,
+  "latency_ms": 2105,
+  "cost_usd": null,
+  "model": "mock",
+  "prompt_version": "v1",
+  "timestamp": "2026-10-01T09:33:48Z"
+}

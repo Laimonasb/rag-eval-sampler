@@ -1,0 +1,33 @@
+{
+  "_note": "SYNTHETIC. Case: retrieval miss (similar-but-wrong document). The user asks about refunding an annual plan cancelled after 20 days. The right document, doc-refunds-01 (annual plans: full refund within 14 days of the first charge), is not in the retrieved set at all. The trial-conversion policy in doc-trials-01 outranked it because it shares the words refund, cancel and charge. The answer is faithful to what was retrieved and wrong for the user: a faithfulness judge PASSES it, and a code check on citations passes too. Only a retrieval metric against the case's expected ids shows the problem: recall@5 = 0 for this case. The fix is upstream (chunking, ranking, hard negatives in the golden set), not in the prompt.",
+  "case_id": "s-001",
+  "query": "I cancelled my annual plan 20 days after paying. Can I get my money back?",
+  "retrieved": [
+    {
+      "doc_id": "doc-trials-01",
+      "score": 8.41,
+      "rank": 1,
+      "text": "Trials and trial-to-paid conversion. Every workspace starts with a 30-day free trial. If you convert to a paid plan during the trial and change your mind, you can request a refund of that first charge within 30 days of the conversion date. To request a trial-conversion refund, reply to the invoice email within that window. Trial-conversion refunds are returned to the card used for the charge."
+    },
+    {
+      "doc_id": "doc-cancel-01",
+      "score": 6.97,
+      "rank": 2,
+      "text": "Cancelling your subscription. A workspace owner can cancel at any time under Settings, then Plan, then Cancel subscription. Cancellation takes effect at the end of the current term; your team keeps access until then. Cancelling does not by itself trigger a refund."
+    },
+    {
+      "doc_id": "doc-billing-01",
+      "score": 4.12,
+      "rank": 3,
+      "text": "Invoices. Invoices are issued on the 1st of each month for the previous month's active users. They are sent to the billing email set in Workspace settings and can be downloaded from Settings, then Billing, then Invoices."
+    }
+  ],
+  "answer": "Yes. Fjordline refunds the first charge if you request it within 30 days of converting to a paid plan, so you are still inside the window. Cancel under Settings > Plan > Cancel subscription to stop the plan, then reply to your invoice email to request the refund; it is returned to the card that was charged.",
+  "citations": ["doc-trials-01", "doc-cancel-01"],
+  "abstained": false,
+  "latency_ms": 1840,
+  "cost_usd": null,
+  "model": "mock",
+  "prompt_version": "v1",
+  "timestamp": "2026-10-01T09:14:22Z"
+}

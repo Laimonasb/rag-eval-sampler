@@ -1,0 +1,33 @@
+{
+  "_note": "SYNTHETIC. Case: unsupported claim (generation). Retrieval is fine: doc-billing-01 is at rank 1 and answers the question. The first two sentences of the answer are supported word for word. The third sentence, about paying by card or bank transfer, appears in no retrieved passage. It is plausible for a SaaS product, which is exactly why a reader waves it through, and plausible is not supported. A faithfulness judge should FAIL this answer on its first condition (a claim no passage makes). No code check can catch it, because the citation exists and the JSON is well formed; this is the kind of failure an LLM judge is for.",
+  "case_id": "s-002",
+  "query": "When are invoices issued and where do they go?",
+  "retrieved": [
+    {
+      "doc_id": "doc-billing-01",
+      "score": 9.02,
+      "rank": 1,
+      "text": "Invoices. Invoices are issued on the 1st of each month for the previous month's active users. They are sent to the billing email set in Workspace settings and can be downloaded from Settings, then Billing, then Invoices."
+    },
+    {
+      "doc_id": "doc-billing-02",
+      "score": 5.66,
+      "rank": 2,
+      "text": "Billing email and company details. The billing email, company name, address and VAT number printed on invoices are edited under Settings, then Billing, then Company details. Changes apply to the next invoice; issued invoices are not reissued."
+    },
+    {
+      "doc_id": "doc-exports-01",
+      "score": 3.20,
+      "rank": 3,
+      "text": "Exporting timesheets. Open Reports, choose a date range, then Export and pick CSV or PDF. Exports include approved entries only unless Include pending entries is ticked. One export holds at most 10,000 rows; split the date range for larger periods."
+    }
+  ],
+  "answer": "Invoices are issued on the 1st of each month for the previous month's active users, and they are sent to the billing email set in Workspace settings. You can pay them by card or by bank transfer.",
+  "citations": ["doc-billing-01"],
+  "abstained": false,
+  "latency_ms": 1510,
+  "cost_usd": null,
+  "model": "mock",
+  "prompt_version": "v1",
+  "timestamp": "2026-10-01T09:21:05Z"
+}
